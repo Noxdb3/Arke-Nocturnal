@@ -702,6 +702,11 @@ pub(crate) fn kind_icon(kind: FileKind, size: Pixels) -> AnyElement {
 
 /// Arke's own icon of `kind`.
 fn own_kind_icon(kind: FileKind, size: Pixels) -> AnyElement {
+    if kind == FileKind::Folder
+        && let Some(art) = crate::nocturnal::get("folder")
+    {
+        return crate::file_icons::custom(art, size);
+    }
     let layer = |icon: Icon, color: gpui::Rgba| {
         svg()
             .absolute()
@@ -743,7 +748,13 @@ pub(crate) fn typed_icon(kind: FileKind, ext: &str, size: Pixels) -> AnyElement 
     system_look::icon(
         || SystemIcon::Type(ext.to_owned()),
         size,
-        move || crate::file_icons::icon(look, size),
+        {
+            let art = crate::nocturnal::get(ext);
+            move || match art {
+                Some(art) => crate::file_icons::custom(art, size),
+                None => crate::file_icons::icon(look, size),
+            }
+        },
     )
 }
 
@@ -751,6 +762,8 @@ pub(crate) fn typed_icon(kind: FileKind, ext: &str, size: Pixels) -> AnyElement 
 pub(crate) fn arke_icon(kind: FileKind, ext: &str, size: Pixels) -> AnyElement {
     if kind == FileKind::Folder {
         own_kind_icon(kind, size)
+    } else if let Some(art) = crate::nocturnal::get(ext) {
+        crate::file_icons::custom(art, size)
     } else {
         crate::file_icons::icon(Look::of(kind, ext), size)
     }
@@ -768,6 +781,10 @@ pub(crate) fn system_icon(kind: FileKind, ext: &'static str, size: Pixels) -> An
 
 /// [`typed_icon`] for an item of a listing.
 pub(crate) fn entry_icon(entry: &Entry, size: Pixels) -> AnyElement {
+    let folder = file_kind(entry) == FileKind::Folder;
+    if let Some(art) = crate::nocturnal::by_name(&entry.name, folder) {
+        return crate::file_icons::custom(art, size);
+    }
     typed_icon(file_kind(entry), entry.extension(), size)
 }
 

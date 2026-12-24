@@ -38,6 +38,11 @@ enum Picture {
     File { look: Look, small: bool },
     /// A place, in the dark theme's colors or the light one's.
     Place { icon: Icon, dark: bool },
+    /// An icon of the Nocturnal pack.
+    Custom {
+        name: &'static str,
+        source: &'static str,
+    },
 }
 
 impl Picture {
@@ -45,6 +50,7 @@ impl Picture {
         match self {
             Self::File { look, small } => Some(crate::file_art::svg(&look, small)),
             Self::Place { icon, .. } => place_art::svg(icon, place_art::colors(icon)?),
+            Self::Custom { source, .. } => Some(source.to_owned()),
         }
     }
 }
@@ -61,6 +67,11 @@ impl Global for Drawn {}
 pub(crate) fn icon(look: Look, side: Pixels) -> AnyElement {
     let small = side <= theme::scaled_px(SMALL_UP_TO);
     picture(Picture::File { look, small }, side)
+}
+
+/// A Nocturnal icon, `side` wide.
+pub(crate) fn custom((name, source): (&'static str, &'static str), side: Pixels) -> AnyElement {
+    picture(Picture::Custom { name, source }, side)
 }
 
 /// The large icon of `entry`'s type as `side` pixels each way, for a picture put together in the
@@ -94,7 +105,7 @@ fn picture(picture: Picture, side: Pixels) -> AnyElement {
     });
     let shown = shown.size(side).flex_none();
     match picture {
-        Picture::File { .. } => shown.into_any_element(),
+        Picture::File { .. } | Picture::Custom { .. } => shown.into_any_element(),
         Picture::Place { icon, .. } => shown
             .debug_selector(move || format!("place-icon {icon:?}"))
             .into_any_element(),

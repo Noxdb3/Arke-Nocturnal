@@ -985,7 +985,11 @@ pub(crate) const GRAY: Palette = Palette {
 pub(crate) const PURE: Palette = Palette {
     ground: hex(0x000000),
     surface: hex(0x000000),
-    overlay: hex(0x1a1b1e),
+    overlay: hex(0x0a0812),
+    ink: hex(0xe4dced),
+    signal: hex(0x7c3aed),
+    danger: hex(0xf04747),
+    on_signal: hex(0xffffff),
     a_line: 0.13,
     a_line_strong: 0.21,
     a_wash: 0.07,
@@ -1857,6 +1861,9 @@ pub(crate) fn placeholder() -> Hsla {
 
 /// Hairlines: dividers and borders.
 pub fn line() -> Rgba {
+    if pure_black() {
+        return alpha(hex(0x7c3aed), 0.35);
+    }
     alpha(p().ink, p().a_line)
 }
 /// Lines that must be seen: an outlined button's edge, an unchecked check box. A text box's edge
@@ -1867,12 +1874,18 @@ pub fn line_strong() -> Rgba {
 /// Under the pointer: outlined and quiet buttons, quiet icon buttons, menu and list rows, a toggle
 /// that is off. Also a text box's fill at rest.
 pub fn wash() -> Rgba {
+    if pure_black() {
+        return alpha(hex(0x7c3aed), 0.15);
+    }
     alpha(p().ink, p().a_wash)
 }
 /// Pressed: outlined, subtle and quiet buttons, icon buttons, menu rows, a toggle that is off.
 /// Also under the pointer where the light [`wash`] would vanish (icon buttons in a bar, subtle
 /// buttons), a toggle that is on, the row the arrow keys are on and an unfocused selection.
 pub fn wash_strong() -> Rgba {
+    if pure_black() {
+        return alpha(hex(0x7c3aed), 0.24);
+    }
     alpha(p().ink, p().a_wash_strong)
 }
 

@@ -102,6 +102,7 @@ mod droppable;
 mod explorer;
 mod external;
 mod file_icons;
+mod nocturnal;
 mod finish_first;
 mod folder_icon;
 mod folder_views;
