@@ -20,6 +20,7 @@ jobs:
           PrivilegesRequired=lowest
           OutputDir=dist
           OutputBaseFilename=ArkeNocturnal-Setup
+          SetupIconFile=crates\app\assets\brand\arke.ico
 
           [Files]
           Source: "target\release\arke.exe"; DestDir: "{app}"
