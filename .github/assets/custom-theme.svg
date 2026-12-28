@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title description">
+  <title id="title">Custom Arke theme and icons</title>
+  <desc id="description">A theme.toml palette and icon mapping beside light and dark Arke previews.</desc>
+  <rect width="960" height="420" rx="24" fill="#f2eefb"/>
+  <rect x="24" y="24" width="528" height="372" rx="18" fill="#211b2e"/>
+  <rect x="24" y="24" width="528" height="52" rx="18" fill="#302840"/>
+  <path d="M24 58h528v18H24z" fill="#302840"/>
+  <circle cx="54" cy="50" r="7" fill="#a78bfa"/>
+  <circle cx="78" cy="50" r="7" fill="#76608d"/>
+  <circle cx="102" cy="50" r="7" fill="#76608d"/>
+  <text x="132" y="56" fill="#f4efff" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600">theme.toml</text>
+
+  <g font-family="Consolas, monospace" font-size="17">
+    <text x="52" y="116" fill="#c4b5fd">[light]</text>
+    <text x="52" y="145" fill="#e9e2f5">ground = <tspan fill="#a7f3d0">"#f3f3f3"</tspan></text>
+    <text x="52" y="174" fill="#e9e2f5">signal = <tspan fill="#a7f3d0">"#7c3aed"</tspan></text>
+    <text x="52" y="220" fill="#c4b5fd">[dark]</text>
+    <text x="52" y="249" fill="#e9e2f5">signal = <tspan fill="#a7f3d0">"#a78bfa"</tspan></text>
+    <text x="52" y="295" fill="#c4b5fd">[icons.extensions]</text>
+    <text x="52" y="324" fill="#e9e2f5">rs = <tspan fill="#a7f3d0">"icons/rust.svg"</tspan></text>
+    <text x="52" y="365" fill="#b9aecb" font-size="14">Your palette. Your file and folder icons.</text>
+  </g>
+
+  <g transform="translate(580 42)">
+    <rect width="352" height="154" rx="16" fill="#fff" stroke="#ded5ee" stroke-width="2"/>
+    <rect width="352" height="36" rx="16" fill="#f7f4fb"/>
+    <path d="M0 20h352v16H0z" fill="#f7f4fb"/>
+    <circle cx="22" cy="18" r="6" fill="#7c3aed"/>
+    <text x="42" y="24" fill="#453956" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">LIGHT PALETTE</text>
+    <rect x="22" y="60" width="54" height="46" rx="8" fill="#6d35ce"/>
+    <path d="M29 70h18l6 6h12v22H29z" fill="#a78bfa"/>
+    <rect x="100" y="60" width="42" height="46" rx="5" fill="#f2eefb" stroke="#7c3aed" stroke-width="2"/>
+    <path d="M130 60v13h12" fill="none" stroke="#7c3aed" stroke-width="2"/>
+    <text x="107" y="96" fill="#5b21b6" font-family="Consolas, monospace" font-size="12">RS</text>
+    <text x="164" y="78" fill="#31283d" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Rust file</text>
+    <text x="164" y="101" fill="#746982" font-family="Segoe UI, sans-serif" font-size="13">Custom SVG icon</text>
+    <rect x="22" y="124" width="308" height="8" rx="4" fill="#eee9f5"/>
+  </g>
+
+  <g transform="translate(580 218)">
+    <rect width="352" height="154" rx="16" fill="#1d1925" stroke="#443852" stroke-width="2"/>
+    <rect width="352" height="36" rx="16" fill="#292333"/>
+    <path d="M0 20h352v16H0z" fill="#292333"/>
+    <circle cx="22" cy="18" r="6" fill="#a78bfa"/>
+    <text x="42" y="24" fill="#ece5f8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">DARK PALETTE</text>
+    <rect x="22" y="60" width="54" height="46" rx="8" fill="#4a1c98"/>
+    <path d="M29 70h18l6 6h12v22H29z" fill="#a78bfa"/>
+    <rect x="100" y="60" width="42" height="46" rx="5" fill="#282131" stroke="#a78bfa" stroke-width="2"/>
+    <path d="M130 60v13h12" fill="none" stroke="#a78bfa" stroke-width="2"/>
+    <text x="107" y="96" fill="#c4b5fd" font-family="Consolas, monospace" font-size="12">RS</text>
+    <text x="164" y="78" fill="#f4efff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">Rust file</text>
+    <text x="164" y="101" fill="#b5a9c5" font-family="Segoe UI, sans-serif" font-size="13">Custom SVG icon</text>
+    <rect x="22" y="124" width="308" height="8" rx="4" fill="#393142"/>
+  </g>
+</svg>
