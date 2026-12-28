@@ -8,6 +8,7 @@ Start with the [README](../README.md); these pages go into more detail.
 | --- | --- |
 | [Questions and known limitations](faq.md) ([简体中文](faq.zh-CN.md)) | Things that work differently than you might expect, and what to do about them |
 | [Features](features.md) | Everything Arke does, area by area |
+| [Custom themes and icons](custom-theme.md) | Set palette colors and file/folder icons in `theme.toml` |
 | [Keyboard guide](keyboard.md) | Every default shortcut, written to be read with a screen reader |
 | [Search syntax](search.md) | Filters you can type in the search box (`ext:`, `size:`, `dm:` and more) |
 | [What Arke changes on your system](system-changes.md) | Every file and registry key Arke writes, and how each is undone |

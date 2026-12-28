@@ -1,4 +1,4 @@
-<p align="center"><img src="crates/app/assets/brand/arke.svg" width="96" alt="Arke logo"></p>
+<p align="center"><img src="crates/app/assets/brand/arke.svg" width="96" alt="Violet Arke icon"></p>
 
 <h1 align="center">Arke</h1>
 
@@ -82,7 +82,7 @@ If Arke is useful to you, a ⭐ on GitHub helps other people find it.
   </tr>
   <tr>
     <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/context-menu-dark.webp"><img src=".github/assets/context-menu.webp" alt="Arke's context menu"></picture><br><b>A fast context menu</b><br>Arke's own, with the full Windows menu one click away.</td>
-    <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/themes-dark.webp"><img src=".github/assets/themes.webp" alt="Theme and accent color settings, light and dark"></picture><br><b>Your colors</b><br>Light, dark and dark gray themes, accent colors, and a background tint or image.</td>
+    <td width="50%" valign="top"><img src=".github/assets/custom-theme.svg" alt="Illustration of theme.toml palette settings and custom file icons"><br><b>Custom themes and icons</b><br>Override the full light and dark palettes and map your own SVG or PNG icons to file types and generic folders.</td>
   </tr>
 </table>
 
@@ -100,6 +100,29 @@ If Arke is useful to you, a ⭐ on GitHub helps other people find it.
   changed ([keyboard guide](docs/keyboard.md)), and it works with screen readers (checked with NVDA).
 
 [All features](docs/features.md) · [Questions and known limitations](docs/faq.md) · [All documentation](docs/README.md) · [Changelog](CHANGELOG.md)
+
+## Custom themes and icons
+
+Put a `theme.toml` in `%APPDATA%\Arke` to customize the light and dark palettes, then map file
+extensions and generic folders to SVG or PNG images. Icon paths can be relative to the TOML file.
+The violet app icon shown above is included in this build.
+
+```toml
+[light]
+signal = "#7c3aed"
+
+[dark]
+signal = "#a78bfa"
+
+[icons]
+folder = "icons/folder.svg"
+
+[icons.extensions]
+rs = "icons/rust.svg"
+```
+
+Arke reads the file in the background so it doesn't delay startup. See the
+[custom themes and icons guide](docs/custom-theme.md) for all settings and limits.
 
 ## Performance
 
